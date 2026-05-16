@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAT-A EXPERT ELITE 7.0 | DR. RUBÉN M. PEREYRA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+        :root {
+            --aquamarine: #7FFFD4;
+            --aqua-glow: rgba(127, 255, 212, 0.4);
+            --bg-black: #050505;
+            --panel-black: #0D0D0D;
+            --text-white: #FFFFFF;
+            --text-dim: #A0A0A0;
+            --font-main: 'Poppins', sans-serif;
+            --font-mono: 'Courier Prime', monospace;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body, html {
+            background-color: var(--bg-black);
+            color: var(--text-white);
+            font-family: var(--font-main);
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: var(--panel-black);
+            padding: 15px 30px;
+            border-bottom: 2px solid #222;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 65px;
+        }
+
+        .header-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--aquamarine);
+            letter-spacing: 2px;
+        }
+
+        .id-bar {
+            background: #080808;
+            padding: 10px 30px;
+            display: grid;
+            grid-template-columns: 2fr 0.8fr 1.2fr 2fr;
+            gap: 20px;
+            border-bottom: 1px solid #1a1a1a;
+            height: 65px;
+            align-items: center;
+        }
+
+        .id-field label {
+            display: block;
+            color: var(--aquamarine);
+            font-size: 10px;
+            text-transform: uppercase;
+            font-weight: 700;
+            margin-bottom: 3px;
+        }
+
+        .id-field input {
+            width: 100%;
+            background: #000;
+            border: 1px solid #333;
+            color: white;
+            padding: 6px 10px;
+            font-family: var(--font-mono);
+            font-size: 14px;
+            outline: none;
+        }
+        .id-field input:focus { border-color: var(--aquamarine); }
+
+        #main-layout {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            flex-grow: 1;
+            height: calc(100vh - 195px);
+            overflow: hidden;
+        }
+
+        .sidebar {
+            background: var(--panel-black);
+            border-right: 1px solid #222;
+            padding: 15px 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            overflow-y: auto;
+        }
+
+        .nav-group-title {
+            color: var(--text-dim);
+            font-size: 9px;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 10px 10px 4px 10px;
+            letter-spacing: 1px;
+        }
+
+        .nav-btn {
+            background: #000;
+            color: #888;
+            border: 1px solid #222;
+            padding: 10px 15px;
+            text-align: left;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: 0.2s ease;
+        }
+
+        .nav-btn.active {
+            color: var(--aquamarine);
+            border-color: var(--aquamarine);
+            box-shadow: inset 0 0 8px var(--aqua-glow);
+            background: #000a05;
+        }
+
+        #workspace {
+            padding: 25px 35px;
+            overflow-y: auto;
+            background: linear-gradient(135deg, #050505 0%, #001008 100%);
+        }
+
+        .section-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 30px;
+        }
+
+        h2.slide-subtitle {
+            font-size: 22px;
+            color: #fff;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--aquamarine);
+            padding-left: 15px;
+            letter-spacing: 1px;
+        }
+
+        .input-group { margin-bottom: 15px; }
+
+        .hint-label {
+            cursor: help;
+            color: var(--aquamarine);
+            font-size: 11px;
+            font-weight: 700;
+            text-decoration: underline dotted;
+            position: relative;
+            display: inline-block;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+        }
+
+        .hint-label:hover::after {
+            content: attr(data-hint);
+            position: absolute;
+            bottom: 130%; left: 0;
+            background: #111;
+            color: #fff;
+            border: 1px solid var(--aquamarine);
+            padding: 15px;
+            width: 440px;
+            z-index: 1000;
+            font-size: 12px;
+            line-height: 1.4;
+            font-weight: 400;
+            text-transform: none;
+            box-shadow: 0 5px 25px #000;
+            border-radius: 4px;
+        }
+
+        textarea, select, input[type="text"].field-style {
+            width: 100%;
+            background: #000;
+            border: 1px solid #333;
+            color: #fff;
+            padding: 10px;
+            font-family: var(--font-main);
+            font-size: 14px;
+            outline: none;
+            transition: 0.2s;
+        }
+        textarea:focus, select:focus, input[type="text"].field-style:focus { border-color: var(--aquamarine); box-shadow: 0 0 8px var(--aqua-glow); }
+
+        .stimulus-container {
+            background: #000;
+            border: 1px solid #222;
+            padding: 15px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+
+        .stimulus-img {
+            max-width: 100%;
+            max-height: 230px;
+            border: 1px solid #333;
+            box-shadow: 0 0 15px rgba(0,0,0,0.6);
+        }
+
+        footer {
+            padding: 15px 30px;
+            border-top: 2px solid #222;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--panel-black);
+            height: 65px;
+        }
+
+        .btn-action {
+            background: transparent;
+            color: var(--aquamarine);
+            border: 1px solid var(--aquamarine);
+            padding: 10px 25px;
+            font-family: var(--font-main);
+            font-weight: 700;
+            font-size: 13px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 0.3s;
+            letter-spacing: 1px;
+        }
+
+        .btn-action:hover {
+            background: var(--aquamarine);
+            color: #000;
+            box-shadow: 0 0 20px var(--aquamarine-glow);
+        }
+
+        .btn-print { border-color: #00FFFF; color: #00FFFF; }
+        .btn-print:hover { background: #00FFFF; color: #000; box-shadow: 0 0 20px rgba(0,255,255,0.4); }
+
+        .btn-pdf { background: white; color: black; border: none; }
+        .btn-pdf:hover { background: #e0e0e0; box-shadow: 0 0 15px rgba(255,255,255,0.3); }
+
+        .ia-box {
+            background: rgba(13,13,13,0.9);
+            border: 1px solid var(--aquamarine);
+            padding: 20px;
+            font-family: var(--font-mono);
+            font-size: 13px;
+            line-height: 1.5;
+            white-space: pre-wrap;
+            color: #7FFFD4;
+            height: 365px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-title">TEST DE APERCEPCIÓN INFANTIL CAT-A ÉLITE 7.0</div>
+        <div style="font-family: var(--font-mono); font-size: 10px; color: var(--text-dim); text-align: right; line-height: 1.3;">
+            DEPTO. PSICODIAGNÓSTICO<br>DR. Y MGTER. RUBÉN M. PEREYRA
+        </div>
+    </header>
+
+    <div class="id-bar">
+        <div class="id-field"><label>Paciente (Niño/a)</label><input type="text" id="p-name" placeholder="Apellido y Nombre"></div>
+        <div class="id-field"><label>Edad</label><input type="text" id="p-age" placeholder="Años / Meses"></div>
+        <div class="id-field"><label>Ficha / Registro</label><input type="text" id="p-dni" placeholder="Control Digital"></div>
+        <div class="id-field"><label>Director Evaluador</label><input type="text" value="DR. Y MGTER. RUBÉN M. PEREYRA" readonly style="color: var(--text-dim);"></div>
+    </div>
+
+    <div id="main-layout">
+        <div class="sidebar">
+            <div class="nav-group-title">Láminas de Estímulo</div>
+            <button class="nav-btn active" onclick="loadTab(0)">01. Pollitos (Oralidad)</button>
+            <button class="nav-btn" onclick="loadTab(1)">02. Osos (Competencia)</button>
+            <button class="nav-btn" onclick="loadTab(2)">03. León (Autoridad)</button>
+            <button class="nav-btn" onclick="loadTab(3)">04. Canguros (Maternidad)</button>
+            <button class="nav-btn" onclick="loadTab(4)">05. Habitación (Esc. Primaria)</button>
+            <button class="nav-btn" onclick="loadTab(5)">06. Cueva (Exclusión)</button>
+            <button class="nav-btn" onclick="loadTab(6)">07. Tigre (Agresión)</button>
+            <button class="nav-btn" onclick="loadTab(7)">08. Monos (Edipo / Secreto)</button>
+            <button class="nav-btn" onclick="loadTab(8)">09. Conejo (Miedos Noct.)</button>
+            <button class="nav-btn" onclick="loadTab(9)">10. Cachorro (Higiene)</button>
+
+            <div class="nav-group-title">Resultados</div>
+            <button class="nav-btn" onclick="loadTab(10)" style="border-color: var(--aquamarine); color: var(--aquamarine);">Análisis de Convergencia</button>
+        </div>
+
+        <div id="workspace"></div>
+    </div>
+
+    <footer>
+        <button class="btn-action btn-print" onclick="descargarProtocoloBlanco()">🖨️ Imprimir Protocolo de Campo</button>
+        <div style="display: flex; gap: 15px;">
+            <button class="btn-action" onclick="ejecutarAnalisisIA()">✨ Integrar Respuestas (IA)</button>
+            <button class="btn-action btn-pdf" onclick="generarInformeFinal()">📥 Exportar Dictamen CAT</button>
+        </div>
+    </footer>
+
+<script>
+    const catCards = [
+        { id: "01", file: "CAT_01.jpg", title: "LÁMINA 1: Pollitos sentados a la mesa", hint: "Foco: Problemas de alimentación, gratificación o frustración oral, rivalidad fraterna y relación con la figura nutricia de cuidado." },
+        { id: "02", file: "CAT_02.jpg", title: "LÁMINA 2: Osos tirando de una cuerda", hint: "Foco: Agresión, competencia, fuerza vs debilidad, colaboración o conflicto con figuras parentales." },
+        { id: "03", file: "CAT_03.jpg", title: "LÁMINA 3: León sentado en un trono", hint: "Foco: Relación con la figura paterna/autoridad. Poder, vejez, sabiduría o amenaza latente de castración." },
+        { id: "04", file: "CAT_04.jpg", title: "LÁMINA 4: Canguros con cestas", hint: "Foco: Rivalidad fraterna, deseo de regresión o protección, dependencia y relación con la madre (maternidad/embarazo)." },
+        { id: "05", file: "CAT_05.jpg", title: "LÁMINA 5: Ositos en una cama", hint: "Foco: Escena primaria, curiosidad sexual, intimidad, privacidad de los padres y fantasías de exclusión." },
+        { id: "06", file: "CAT_06.jpg", title: "LÁMINA 6: Osos en una cueva", hint: "Foco: Exclusión familiar, soledad, celos, miedos nocturnos / oscuridad y sentimientos latentes de abandono." },
+        { id: "07", file: "CAT_07.jpg", title: "LÁMINA 7: Tigre saltando sobre mono", hint: "Foco: Miedo a la agresión física, castigo severo, manejo de la angustia y defensas yoicas ante ataques impulsivos." },
+        { id: "08", file: "CAT_08.jpg", title: "LÁMINA 8: Monos hablando en el sofá", hint: "Foco: Dinámica familiar y social, el secreto, exclusión de las conversaciones adultas y constelación edípica." },
+        { id: "09", file: "CAT_09.jpg", title: "LÁMINA 9: Conejo en habitación", hint: "Foco: Temores nocturnos, fantasías de daño, soledad, curiosidad ante el entorno cerrado y control de la ansiedad." },
+        { id: "10", file: "CAT_10.jpg", title: "LÁMINA 10: Cachorro en el baño", hint: "Foco: Hábitos de higiene, control de esfínteres, castigo anal, regresión y concepción del cuerpo/limpieza." }
+    ];
+
+    let currentTab = 0;
+    let storage = {};
+    let aiReport = "";
+
+    function loadTab(idx) {
+        saveCurrentData();
+        currentTab = idx;
+        const container = document.getElementById('workspace');
+        
+        if (idx === 10) {
+            container.innerHTML = `
+                <h2 class="slide-subtitle">SÍNTESIS ESTRUCTURAL Y DINÁMICA DE APERCEPCIÓN (IA)</h2>
+                <div style="width:100%;">
+                    <div class="ia-box" id="ia-output">${aiReport || 'Presione "INTEGRAR RESPUESTAS (IA)" en la barra inferior para procesar las recurrencias del niño...'}</div>
+                </div>
+            `;
+            return;
+        }
+
+        const card = catCards[idx];
+        container.innerHTML = `
+            <h2 class="slide-subtitle">${card.title}</h2>
+            <div class="section-grid">
+                <div>
+                    <div class="input-group">
+                        <label class="hint-label" data-hint="${card.hint}">1. RELATO LITERAL (Transcripción de Notas de Campo)</label>
+                        <textarea id="cat-${card.id}-text" style="height:140px; resize:none;" placeholder="Escriba la historia textual relatada por el evaluado..."></textarea>
+                    </div>
+                    <div class="input-group">
+                        <label class="hint-label" data-hint="¿Quién es el personaje principal para el niño? ¿Qué características, sexo, edad y capacidades le asigna?">2. HÉROE PRINCIPAL Y ATRIBUTOS</label>
+                        <input type="text" id="cat-${card.id}-hero" class="field-style" placeholder="Ej: El pollito más chico, tiene miedo y quiere comer...">
+                    </div>
+                    <div class="input-group">
+                        <label style="font-size:10px; color:var(--text-dim);">Notas de Conducta (Latencia, gestos, bloqueos o shock)</label>
+                        <input type="text" id="cat-${card.id}-notes" class="field-style" placeholder="Ej: Latencia: 5s. Se muerde las uñas.">
+                    </div>
+                </div>
+
+                <div>
+                    <div class="stimulus-container">
+                        <label style="color:var(--aquamarine); font-size:10px; font-weight:bold; margin-bottom:5px; display:block; text-align:left; width:100%;">ESTÍMULO ORIGINAL</label>
+                        <img src="${card.file}" class="stimulus-img" onerror="this.src='https://via.placeholder.com/300x160/0d0d0d/7FFFD4?text=LÁMINA+${card.id}';">
+                    </div>
+                    <div class="input-group">
+                        <label class="hint-label" data-hint="De acuerdo al método de Bellak: Necesidades del héroe vs Presiones del entorno (Fuerzas del Ello, Yo y Superyó). Anhelos, ansiedades y resolución.">3. VARIABLE DINÁMICA PREVALENTE (Bellak)</label>
+                        <select id="cat-${card.id}-conflict">
+                            <option value="adaptativo">Ajuste Adecuado (Estructura yoica con desenlace resolutivo)</option>
+                            <option value="oral">Fijación / Ansiedad Oral (Dependencia, abandono, carencia nutricia)</option>
+                            <option value="agresivo">Vector Agresivo / Ansiedad de Castigo (Ataque, destrucción, culpa)</option>
+                            <option value="edipico">Dinámica Edípica (Celos, rivalidad parental, exclusión de la díada)</option>
+                            <option value="distorsion">Distorsión Aperceptiva Severa (Falla de juicio de realidad formal)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        `;
+
+        document.querySelectorAll('.nav-btn').forEach((b, i) => {
+            if(i === idx) b.classList.add('active');
+            else b.classList.remove('active');
+        });
+
+        restoreCurrentData();
+    }
+
+    function saveCurrentData() {
+        const inputs = document.querySelectorAll('#workspace textarea, #workspace select, #workspace input');
+        inputs.forEach(i => storage[i.id] = i.value);
+    }
+
+    function restoreCurrentData() {
+        const inputs = document.querySelectorAll('#workspace textarea, #workspace select, #workspace input');
+        inputs.forEach(i => { if(storage[i.id] !== undefined) i.value = storage[i.id]; });
+    }
+
+    function ejecutarAnalisisIA() {
+        saveCurrentData();
+        
+        let paciente = document.getElementById('p-name').value || "S/D";
+        let edad = document.getElementById('p-age').value || "S/D";
+        
+        let report = `================================================================================\n`;
+        report += `        MATRIZ DE CONVERGENCIA INFANTIL - PROCESAMIENTO MENTAL CAT-A         \n`;
+        report += `================================================================================\n`;
+        report += `PACIENTE: ${paciente} | EDAD: ${edad}\n`;
+        report += `DIAGNÓSTICO APERCEPTIVO DINÁMICO (MÉTODO BELLAK / CONVERGENCIA CLÍNICA)\n`;
+        report += `--------------------------------------------------------------------------------\n\n`;
+
+        let counts = { adaptativo: 0, oral: 0, agresivo: 0, edipico: 0, distorsion: 0 };
+        catCards.forEach(c => {
+            let val = storage[`cat-${c.id}-conflict`] || 'adaptativo';
+            if(counts[val] !== undefined) counts[val]++;
+        });
+
+        report += `1. CUANTIFICACIÓN DE CONTENIDOS PROYECTADOS:\n`;
+        report += `   • Ajuste Adaptativo y Resolutivo: ${counts.adaptativo} láminas.\n`;
+        report += `   • Dinámicas de Dependencia Oral: ${counts.oral} láminas.\n`;
+        report += `   • Configuración Agresiva / Castigo: ${counts.agresivo} láminas.\n`;
+        report += `   • Complejo de Edipo / Celos / Exclusión: ${counts.edipico} láminas.\n`;
+        report += `   • Distorsiones Aperceptivas Formales: ${counts.distorsion} láminas.\n`;
+        report += `--------------------------------------------------------------------------------\n\n`;
+
+        report += `2. EVALUACIÓN TOPOGRÁFICA Y DEFENSA DEL YO:\n\n`;
+        
+        if(counts.distorsion > 0) {
+            report += `   [ALERTA CLÍNICA SEVERA]: Se detectaron distorsiones en el recorte de la realidad\n`;
+            report += `   formal de los estímulos. Sugiere fragilidad del Yo, fallas en el juicio de\n`;
+            report += `   realidad o procesos defensivos masivos desadaptativos.\n`;
+        } else if(counts.agresivo >= 3) {
+            report += `   [NÚCLEO ANSIÓGENO AGRESIVO]: Alta recurrencia de contenidos vinculados al ataque,\n`;
+            report += `   daño físico y castigos severos. Las defensas predominantes se orientan hacia la\n`;
+            report += `   proyección y la identificación con el agresor.\n`;
+        } else if(counts.oral >= 3) {
+            report += `   [MATRIZ DE FIJACIÓN ORAL]: Predominan fantasías de privación alimentaria, desamparo\n`;
+            report += `   y una imperiosa necesidad de protección nutricia. El Yo se posiciona en marcada pasividad.\n`;
+        } else if(counts.edipico >= 3) {
+            report += `   [CONFLICTO EDÍPICO ACTIVO]: Dinámicas recurrentes de exclusión, rivalidad con el par\n`;
+            report += `   u hostilidad dirigida a la díada de adultos. Adecuado nivel evolutivo del conflicto.\n`;
+        } else {
+            report += `   [INTEGRACIÓN ADAPTATIVA ESTABLE]: Las historias respetan la lógica formal y\n`;
+            report += `   tienden a desenlaces resolutivos saludables. Recursos yoicos plásticos y defensas eficaces.\n`;
+        }
+
+        report += `\n--------------------------------------------------------------------------------\n`;
+        report += `3. IMPRESIÓN SINTÉTICA RECURRENTE:\n`;
+        report += `--------------------------------------------------------------------------------\n`;
+        
+        if (counts.distorsion > 0) {
+            report += `▶ Requiere exploración de indicadores de organicidad, psicosis infantil o trauma agudo.\n`;
+        } else if (counts.agresivo > counts.adaptativo) {
+            report += `▶ Configuración con marcada tensión interna y angustia de castración. Ansiedad persecutoria.\n`;
+        } else {
+            report += `▶ Organización subjetiva estructurada con canales expresivos y adaptativos conservados.\n`;
+        }
+
+        report += `\n================================================================================\n`;
+        report += `CRITERIO SUPERVISOR: Cruzar con los resultados de maduración visomotora del\n`;
+        report += `Bender Infantil y las proyecciones de identidad del Machover.\n`;
+        report += `================================================================================`;
+
+        aiReport = report;
+        if(currentTab === 10) {
+            document.getElementById('ia-output').innerHTML = aiReport;
+        } else {
+            loadTab(10);
+        }
+    }
+
+    function descargarProtocoloBlanco() {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF();
+        
+        doc.setFont("helvetica", "bold"); doc.setFontSize(12);
+        doc.text("SISTEMA ÉLITE 7.0 - PROTOCOLO DE CAMPO PARA TEST CAT-A (NIÑOS)", 20, 18);
+        doc.setFontSize(9); doc.text("Director Supervisor: Dr. y Mgter. Rubén M. Pereyra", 20, 23);
+        doc.setDrawColor(127, 255, 212); doc.line(20, 26, 190, 26);
+        
+        doc.setTextColor(0,0,0); doc.setFontSize(10);
+        doc.text(`Paciente: _____________________________________   Edad: ______   Fecha: ___/___/___`, 20, 36);
+        
+        let y = 48;
+        catCards.forEach((c, idx) => {
+            if (idx === 5) { doc.addPage(); y = 20; }
+            doc.setFont("helvetica", "bold"); doc.setFontSize(9);
+            doc.text(`LÁMINA ${c.id}: ${c.title}`, 20, y);
+            y += 5;
+            doc.setFont("helvetica", "normal"); doc.setFontSize(8.5); doc.setTextColor(120,120,120);
+            doc.text("Relato, tiempos de reacción, conductas y latencias observadas:", 22, y);
+            y += 35;
+            doc.setDrawColor(220,220,220); doc.line(20, y, 190, y);
+            y += 8;
+        });
+
+        window.open(doc.output('bloburl'));
+    }
+
+    function generarInformeFinal() {
+        saveCurrentData();
+        if(!aiReport) ejecutarAnalisisIA();
+
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF();
+
+        doc.setFillColor(13, 27, 24); doc.rect(0, 0, 210, 42, 'F');
+        doc.setTextColor(127, 255, 212); doc.setFontSize(14); doc.setFont("helvetica", "bold");
+        doc.text("SISTEMA ÉLITE 7.0 - Departamento de Psicodiagnóstico", 20, 18);
+        doc.setFontSize(11); doc.text("Director General: Dr. y Mgter. Rubén M. Pereyra", 20, 24);
+        doc.setFontSize(9); doc.setFont("helvetica", "normal"); doc.setTextColor(255,255,255);
+        doc.text("Especialista en Psicoterapia Focalizada | Doctor en Neurociencias", 20, 30);
+        doc.line(20, 34, 190, 34);
+
+        doc.setTextColor(0, 0, 0); doc.setFontSize(10);
+        doc.text(`PACIENTE (NIÑO/A): ${document.getElementById('p-name').value || 'S/D'}`, 20, 52);
+        doc.text(`EDAD: ${document.getElementById('p-age').value || 'S/D'}`, 130, 52);
+        doc.text(`N° REGISTRO CLÍNICO: ${document.getElementById('p-dni').value || 'S/D'}`, 20, 58);
+        doc.setDrawColor(150, 150, 150); doc.line(20, 63, 190, 63);
+
+        let y = 73;
+        doc.setFont("helvetica", "bold"); doc.setFontSize(11);
+        doc.text("DICTAMEN PSICODIAGNÓSTICO APERCEPTIVO INFANTIL", 20, y);
+        y += 10;
+        
+        doc.setFont("courier", "normal"); doc.setFontSize(9.5); doc.setTextColor(0, 0, 0);
+        const splitReport = doc.splitTextToSize(aiReport, 170);
+        
+        splitReport.forEach(line => {
+            if (y > 270) { doc.addPage(); y = 20; }
+            doc.text(line, 20, y);
+            y += 5;
+        });
+
+        y += 15;
+        if (y > 240) { doc.addPage(); y = 20; }
+        doc.setDrawColor(160,160,160); doc.line(60, y, 150, y); y += 5;
+        doc.setFont("helvetica", "bold"); doc.setFontSize(10);
+        doc.text("DR. Y MGTER. RUBÉN M. PEREYRA", 105, y, {align: 'center'}); y += 4;
+        doc.setFont("helvetica", "normal"); doc.setFontSize(8.5); doc.setTextColor(90,90,90);
+        doc.text("Departamento de Psicodiagnóstico Clínico Infantil", 105, y, {align: 'center'});
+
+        window.open(doc.output('bloburl'));
+    }
+
+    window.onload = () => loadTab(0);
+</script>
+</body>
+</html>
